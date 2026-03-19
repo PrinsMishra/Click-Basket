@@ -1,0 +1,124 @@
+/* Restructured Vertical Address Card */
+.address-card {
+  background: #fff;
+  border: 1px solid #d4d5d9;
+  padding: 25px;
+  position: relative;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+}
+
+.address-card:hover {
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.address-card--selected {
+  border-color: #60b246; /* Matching Delivering Here green */
+  box-shadow: 0 4px 12px rgba(96, 178, 70, 0.15);
+}
+
+/* Remove Button Tooltip-like Style */
+.address-card__remove {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  color: #7e808c;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+}
+
+.address-card__remove:hover {
+  background: #f1f2f4;
+  color: #3d4152;
+}
+
+/* Content Layout */
+.address-card__content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.address-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.address-card__icon {
+  font-size: 22px;
+  color: #3d4152;
+}
+
+.address-card__label-text {
+  font-size: 17px;
+  font-weight: 700;
+  color: #3d4152;
+}
+
+.address-card__contact-mini {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.address-card__body {
+  flex: 1;
+}
+
+.address-card__address-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #7e808c;
+  margin-bottom: 10px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.address-card__landmark-text {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Swiggy Button Style */
+.deliver-here-btn {
+  width: 100%;
+  background: #fff;
+  color: #fc8019;
+  border: 1.5px solid #fc8019;
+  padding: 10px;
+  font-weight: 800;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+.deliver-here-btn:hover {
+  background: #fc8019;
+  color: #fff;
+}
+
+.deliver-here-btn.active {
+  background: #60b246;
+  color: #fff;
+  border-color: #60b246;
+  box-shadow: 0 4px 10px rgba(96, 178, 70, 0.3);
+}
+
+/* Responsive Fixes */
+@media (max-width: 500px) {
+  .address-card {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,267 @@
+/* Sliding Drawer Backdrop */
+.address-drawer-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(40, 44, 63, 0.7);
+  z-index: 1000;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.address-drawer-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Sliding Drawer Container */
+.address-drawer {
+  position: fixed;
+  top: 0;
+  right: -550px; /* Hidden by default off-screen */
+  width: 100%;
+  max-width: 550px;
+  height: 100%;
+  background: #fff;
+  z-index: 1001;
+  box-shadow: -5px 0 20px rgba(0,0,0,0.15);
+  transition: right 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.address-drawer.active {
+  right: 0;
+}
+
+.address-drawer__content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.address-drawer__header {
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #f1f2f4;
+}
+
+.drawer-close-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #3d4152;
+  cursor: pointer;
+  padding: 10px;
+  margin-left: -10px;
+}
+
+.address-drawer__header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #3d4152;
+  margin: 0;
+}
+
+/* Map Wrapper */
+.address-drawer__map-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.gps-floating-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 999;
+  background: #fc8019; /* Swiggy Orange */
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  font-weight: 600;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(252, 128, 25, 0.4);
+  cursor: pointer;
+}
+
+.gps-floating-btn:hover {
+  background: #e67312;
+}
+
+/* Scroll Area & Form */
+.address-drawer__scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 30px;
+}
+
+.address-drawer__form {
+  padding: 20px 30px;
+}
+
+.form-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #7e808c;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+  margin-top: 10px;
+}
+
+.address-display-box {
+  background: #fdfdfd;
+  padding: 15px;
+  border: 1px solid #e9e9e9;
+  border-radius: 6px;
+  margin-bottom: 25px;
+}
+
+.address-label-small {
+  font-size: 11px;
+  font-weight: 800;
+  color: #7e808c;
+  letter-spacing: 0.5px;
+}
+
+.address-text-preview {
+  margin: 5px 0 0;
+  font-size: 14px;
+  color: #3d4152;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+/* Clean Form Inputs */
+.drawer-input-group {
+  margin-bottom: 25px;
+  border-bottom: 1px solid #d4d5d9;
+}
+
+.drawer-input-group input {
+  width: 100%;
+  border: none;
+  padding: 12px 0;
+  font-size: 15px;
+  color: #3d4152;
+  background: transparent;
+  outline: none;
+}
+
+.drawer-input-group input:focus {
+  border-bottom: 1px solid #fc8019;
+}
+
+.drawer-input-group input::placeholder {
+  color: #93959f;
+  font-size: 14px;
+}
+
+/* Label Buttons */
+.label-help-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #7e808c;
+  margin-bottom: 15px;
+}
+
+.label-buttons-row {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.label-pill {
+  padding: 10px 20px;
+  border: 1px solid #d4d5d9;
+  background: #fff;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #3d4152;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.label-pill:hover {
+  background: #f9f9f9;
+}
+
+.label-pill.active {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+/* NEW: Other Label Input */
+.other-label-input-wrapper {
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 15px;
+  background: #f2f6ff;
+  border-radius: 8px;
+}
+
+.other-label-input-wrapper input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-weight: 600;
+  font-size: 14px;
+  color: #3d4152;
+}
+
+.cancel-other-btn {
+  background: none;
+  border: none;
+  color: #fc8019;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Large Submit Button */
+.drawer-submit-btn {
+  width: 100%;
+  margin-top: 30px;
+  padding: 16px;
+  background: #fc8019;
+  color: #fff;
+  border: none;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(252, 128, 25, 0.4);
+}
+
+.drawer-submit-btn:hover {
+  background: #e67312;
+}
+
+/* Tiny animation for the fade-in input */
+.animate-fade-in {
+  animation: slideDownIn 0.3s ease-out;
+}
+
+@keyframes slideDownIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive fixes */
+@media (max-width: 550px) {
+  .address-drawer {
+    right: -100%;
+    width: 100%;
+  }
+}
