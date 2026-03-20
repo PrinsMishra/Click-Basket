@@ -1,10 +1,109 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #FC8019;
+  --secondary-color: #282C3F;
+  --text-grey: #686B78;
+  --swiggy-light: #F1F1F6;
+  --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  --border-radius: 16px;
+}
 
 body {
-  font-family: 'poppins', sans-serif !important;
+  font-family: 'Outfit', 'Poppins', sans-serif !important;
   margin: 0;
   padding: 0;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: #fff;
+  color: var(--secondary-color);
+}
+
+.container {
+  max-width: 1200px !important;
+}
+
+/* Navbar Style */
+.navbar {
+  padding: 15px 0 !important;
+  background: #fff !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-brand img {
+  height: 40px;
+}
+
+/* Food Display Card */
+.food-card {
+  border: none !important;
+  border-radius: var(--border-radius) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+  height: 100%;
+}
+
+.food-card:hover {
+  transform: scale(0.98);
+  box-shadow: var(--card-shadow) !important;
+}
+
+.food-card img {
+  border-radius: var(--border-radius) !important;
+  object-fit: cover;
+  aspect-ratio: 16/10;
+}
+
+.food-card .card-body {
+  padding: 12px 0 !important;
+}
+
+.food-card h5 {
+  font-weight: 700;
+  margin-bottom: 4px;
+  font-size: 1.1rem;
+}
+
+/* Button & Action */
+.swiggy-btn {
+  background-color: var(--primary-color) !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  padding: 10px 20px !important;
+  border-radius: 8px !important;
+  transition: 0.2s;
+}
+
+.swiggy-btn:hover {
+  background-color: #e67516 !important;
+}
+
+/* Category Slider */
+.category-pill {
+    padding: 8px 16px;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 50px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.category-pill.active {
+    background: var(--secondary-color);
+    color: #fff;
+    border-color: var(--secondary-color);
+}
+
+/* Checkout styling */
+.checkout-page-wrapper {
+    background-color: #E9ECEF;
+    padding: 40px 0;
+    min-height: calc(100vh - 80px);
 }

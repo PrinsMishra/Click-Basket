@@ -12,6 +12,8 @@ import AddNewAddressModal from "../../components/AddNewAddressModal/AddNewAddres
 import { calculateCartTotals } from "../../util/cartUtils";
 import { assets } from "../../assets/assets";
 import { toast } from "react-toastify";
+import { createOrder } from "../../service/orderService";
+
 
 const PlaceOrder = () => {
   const [savedAddresses, setSavedAddresses] = useState([]);
@@ -79,30 +81,56 @@ const PlaceOrder = () => {
   const onSubmitHandler = async (event) => {
     event.preventDefault();
     if (!selectedAddress) {
-      alert("Please select a delivery address.");
+      toast.warning("Please select a delivery address.");
       return;
     }
-    // Proceed logic here...
-    console.log("Placing order for address:", selectedAddress);
-    
-    // UI Success Flow
-    toast.success("Yay! Your order has been placed successfully. 🍕", {
-      position: "top-center",
-      autoClose: 3000,
-      hideProgressBar: false,
-      closeOnClick: true,
-      pauseOnHover: true,
-      draggable: true,
-    });
 
-    // Clear the cart
-    setQuantities({});
-    setSelectedAddress(null);
-    
-    // Stay for 2 seconds then navigate
-    setTimeout(() => {
-      navigate("/myorders");
-    }, 2000);
+    if (cartItems.length === 0) {
+        toast.warning("Your cart is empty.");
+        return;
+    }
+
+    // Assuming one restaurant per order (picking from first item)
+    const restaurantId = cartItems[0].restaurantId;
+
+    const orderData = {
+        addressId: selectedAddress.id,
+        userAddress: `${selectedAddress.addressType}: ${selectedAddress.houseNo}, ${selectedAddress.area}`,
+        phoneNumber: selectedAddress.phoneNumber || 'N/A',
+        email: 'user@example.com', // In real app, get from user context
+        amount: total,
+        paymentStatus: 'Pending',
+        orderStatus: 'Food Preparing',
+        restaurantId: restaurantId,
+        orderedItems: cartItems.map(item => ({
+            foodId: item.id,
+            name: item.name,
+            quantity: quantities[item.id],
+            price: item.price
+        }))
+    };
+
+    try {
+        await createOrder(orderData, token);
+        
+        // UI Success Flow
+        toast.success("Yay! Your order has been placed successfully. 🍕", {
+            position: "top-center",
+            autoClose: 3000,
+        });
+
+        // Clear the cart
+        setQuantities({});
+        setSelectedAddress(null);
+        
+        // Stay for 2 seconds then navigate
+        setTimeout(() => {
+            navigate("/myorders");
+        }, 2000);
+    } catch (error) {
+        console.error("Error creating order:", error);
+        toast.error("Failed to place order. Please try again.");
+    }
   };
 
   return (

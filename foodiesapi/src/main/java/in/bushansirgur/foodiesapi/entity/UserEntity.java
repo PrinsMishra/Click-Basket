@@ -19,4 +19,6 @@ public class UserEntity {
     private String name;
     private String email;
     private String password;
+    private String role; // CUSTOMER, VENDOR, ADMIN
+    private String restaurantId; // Only for VENDOR role
 }

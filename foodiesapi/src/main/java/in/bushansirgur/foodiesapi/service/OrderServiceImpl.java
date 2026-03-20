@@ -10,7 +10,6 @@ import in.bushansirgur.foodiesapi.io.OrderResponse;
 import in.bushansirgur.foodiesapi.repository.AddressRepository;
 import in.bushansirgur.foodiesapi.repository.CartRespository;
 import in.bushansirgur.foodiesapi.repository.OrderRepository;
-import lombok.AllArgsConstructor;
 import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -21,7 +20,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
-public class OrderServiceImpl implements OrderService{
+public class OrderServiceImpl implements OrderService {
 
     @Autowired
     private OrderRepository orderRepository;
@@ -92,7 +91,7 @@ public class OrderServiceImpl implements OrderService{
     public List<OrderResponse> getUserOrders() {
         String loggedInUserId = userService.findByUserId();
         List<OrderEntity> list = orderRepository.findByUserId(loggedInUserId);
-        return list.stream().map(entity -> convertToResponse(entity)).collect(Collectors.toList());
+        return list.stream().map(this::convertToResponse).collect(Collectors.toList());
     }
 
     @Override
@@ -103,7 +102,13 @@ public class OrderServiceImpl implements OrderService{
     @Override
     public List<OrderResponse> getOrdersOfAllUsers() {
         List<OrderEntity> list = orderRepository.findAll();
-        return list.stream().map(entity -> convertToResponse(entity)).collect(Collectors.toList());
+        return list.stream().map(this::convertToResponse).collect(Collectors.toList());
+    }
+
+    @Override
+    public List<OrderResponse> getOrdersByRestaurant(String restaurantId) {
+        List<OrderEntity> list = orderRepository.findByRestaurantId(restaurantId);
+        return list.stream().map(this::convertToResponse).collect(Collectors.toList());
     }
 
     @Override
@@ -114,18 +119,19 @@ public class OrderServiceImpl implements OrderService{
         orderRepository.save(entity);
     }
 
-    private OrderResponse convertToResponse(OrderEntity newOrder) {
+    private OrderResponse convertToResponse(OrderEntity entity) {
         return OrderResponse.builder()
-                .id(newOrder.getId())
-                .amount(newOrder.getAmount())
-                .userAddress(newOrder.getUserAddress())
-                .userId(newOrder.getUserId())
-                .razorpayOrderId(newOrder.getRazorpayOrderId())
-                .paymentStatus(newOrder.getPaymentStatus())
-                .orderStatus(newOrder.getOrderStatus())
-                .email(newOrder.getEmail())
-                .phoneNumber(newOrder.getPhoneNumber())
-                .orderedItems(newOrder.getOrderedItems())
+                .id(entity.getId())
+                .amount(entity.getAmount())
+                .userAddress(entity.getUserAddress())
+                .userId(entity.getUserId())
+                .razorpayOrderId(entity.getRazorpayOrderId())
+                .paymentStatus(entity.getPaymentStatus())
+                .orderStatus(entity.getOrderStatus())
+                .email(entity.getEmail())
+                .phoneNumber(entity.getPhoneNumber())
+                .orderedItems(entity.getOrderedItems())
+                .restaurantId(entity.getRestaurantId())
                 .build();
     }
 
@@ -138,6 +144,7 @@ public class OrderServiceImpl implements OrderService{
                 .email(request.getEmail())
                 .phoneNumber(request.getPhoneNumber())
                 .orderStatus(request.getOrderStatus())
+                .restaurantId(request.getRestaurantId())
                 .build();
     }
 }

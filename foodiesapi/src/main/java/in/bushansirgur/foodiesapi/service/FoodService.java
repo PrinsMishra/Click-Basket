@@ -19,4 +19,5 @@ public interface FoodService {
     boolean deleteFile(String filename);
 
     void deleteFood(String id);
+    List<FoodResponse> readFoodsByRestaurant(String restaurantId);
 }

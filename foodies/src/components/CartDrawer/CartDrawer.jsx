@@ -49,9 +49,9 @@ const CartDrawer = () => {
           {cartItems.length === 0 ? (
             <div className="empty-cart-message">
               <img 
-                src="https://res.cloudinary.com/swiggy/image/upload/fl_lossy,f_auto,q_auto/2xempty_cart_ybi5jt" 
+                src="https://cdn-icons-png.flaticon.com/512/11329/11329061.png" 
                 alt="Empty Cart" 
-                width="200"
+                width="150"
               />
               <p>Your cart is empty</p>
               <button className="start-shopping-btn" onClick={() => setIsCartOpen(false)}>

@@ -42,6 +42,11 @@ public class FoodController {
         return foodService.readFoods();
     }
 
+    @GetMapping("/restaurant/{restaurantId}")
+    public List<FoodResponse> readFoodsByRestaurant(@PathVariable String restaurantId) {
+        return foodService.readFoodsByRestaurant(restaurantId);
+    }
+
     @GetMapping("/{id}")
     public FoodResponse readFood(@PathVariable String id) {
         return foodService.readFood(id);

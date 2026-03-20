@@ -10,5 +10,6 @@ import java.util.Optional;
 @Repository
 public interface OrderRepository extends MongoRepository<OrderEntity, String> {
     List<OrderEntity> findByUserId(String userId);
+    List<OrderEntity> findByRestaurantId(String restaurantId);
     Optional<OrderEntity> findByRazorpayOrderId(String razorpayOrderId);
 }

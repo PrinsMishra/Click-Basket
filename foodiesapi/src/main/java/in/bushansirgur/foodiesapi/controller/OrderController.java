@@ -13,6 +13,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/orders")
+@CrossOrigin("*")
 @AllArgsConstructor
 public class OrderController {
 
@@ -45,6 +46,11 @@ public class OrderController {
     @GetMapping("/all")
     public List<OrderResponse> getOrdersOfAllUsers() {
         return orderService.getOrdersOfAllUsers();
+    }
+
+    @GetMapping("/restaurant/{restaurantId}")
+    public List<OrderResponse> getOrdersByRestaurant(@PathVariable String restaurantId) {
+        return orderService.getOrdersByRestaurant(restaurantId);
     }
 
     //admin panel

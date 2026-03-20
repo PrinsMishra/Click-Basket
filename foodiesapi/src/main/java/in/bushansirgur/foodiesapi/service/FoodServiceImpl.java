@@ -4,9 +4,7 @@ import in.bushansirgur.foodiesapi.entity.FoodEntity;
 import in.bushansirgur.foodiesapi.io.FoodRequest;
 import in.bushansirgur.foodiesapi.io.FoodResponse;
 import in.bushansirgur.foodiesapi.repository.FoodRepository;
-import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
@@ -14,11 +12,10 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
-public class FoodServiceImpl implements FoodService{
+public class FoodServiceImpl implements FoodService {
 
     @Autowired
     private FoodRepository foodRepository;
@@ -45,30 +42,29 @@ public class FoodServiceImpl implements FoodService{
     @Override
     public List<FoodResponse> readFoods() {
         List<FoodEntity> databaseEntries = foodRepository.findAll();
-        return databaseEntries.stream().map(object -> convertToResponse(object)).collect(Collectors.toList());
+        return databaseEntries.stream().map(this::convertToResponse).collect(Collectors.toList());
+    }
+
+    @Override
+    public List<FoodResponse> readFoodsByRestaurant(String restaurantId) {
+        List<FoodEntity> databaseEntries = foodRepository.findByRestaurantId(restaurantId);
+        return databaseEntries.stream().map(this::convertToResponse).collect(Collectors.toList());
     }
 
     @Override
     public FoodResponse readFood(String id) {
-        FoodEntity existingFood = foodRepository.findById(id).orElseThrow(() -> new RuntimeException("Food not found for the id:"+id));
+        FoodEntity existingFood = foodRepository.findById(id).orElseThrow(() -> new RuntimeException("Food not found for the id:" + id));
         return convertToResponse(existingFood);
     }
 
     @Override
     public boolean deleteFile(String filename) {
-        // Files are now tied inside MongoDB base64 strings, so they auto-delete when the FoodEntity deletes!
         return true;
     }
 
     @Override
     public void deleteFood(String id) {
-        FoodResponse response = readFood(id);
-        String imageUrl = response.getImageUrl();
-        String filename = imageUrl.substring(imageUrl.lastIndexOf("/")+1);
-        boolean isFileDelete = deleteFile(filename);
-        if (isFileDelete) {
-            foodRepository.deleteById(response.getId());
-        }
+        foodRepository.deleteById(id);
     }
 
     private FoodEntity convertToEntity(FoodRequest request) {
@@ -77,8 +73,8 @@ public class FoodServiceImpl implements FoodService{
                 .description(request.getDescription())
                 .category(request.getCategory())
                 .price(request.getPrice())
+                .restaurantId(request.getRestaurantId())
                 .build();
-
     }
 
     private FoodResponse convertToResponse(FoodEntity entity) {
@@ -89,6 +85,7 @@ public class FoodServiceImpl implements FoodService{
                 .category(entity.getCategory())
                 .price(entity.getPrice())
                 .imageUrl(entity.getImageUrl())
+                .restaurantId(entity.getRestaurantId())
                 .build();
     }
 }

@@ -21,4 +21,6 @@ public interface OrderService {
 
     void updateOrderStatus(String orderId, String status);
 
+    List<OrderResponse> getOrdersByRestaurant(String restaurantId);
+
 }

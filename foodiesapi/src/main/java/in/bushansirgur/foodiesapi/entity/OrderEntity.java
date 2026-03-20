@@ -15,7 +15,7 @@ public class OrderEntity {
     @Id
     private String id;
     private String userId;
-    private String addressId;    // Reference to a saved AddressEntity (optional)
+    private String addressId; // Reference to a saved AddressEntity (optional)
     private String userAddress;
     private String phoneNumber;
     private String email;
@@ -26,4 +26,5 @@ public class OrderEntity {
     private String razorpaySignature;
     private String razorpayPaymentId;
     private String orderStatus;
+    private String restaurantId;
 }
