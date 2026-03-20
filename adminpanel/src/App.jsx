@@ -8,6 +8,7 @@ import Menubar from './components/Menubar/Menubar';
 import Auth from './pages/Auth/Auth';
 import restaurantService from './services/restaurantService';
 import { ToastContainer } from 'react-toastify';
+import Profile from './pages/Profile/Profile';
 import 'react-toastify/dist/ReactToastify.css';
 
 const App = () => {
@@ -51,6 +52,7 @@ const App = () => {
             <Route path='/add' element={<AddFood restaurant={restaurant} />} />
             <Route path='/list' element={<ListFood restaurant={restaurant} />} />
             <Route path='/orders' element={<Orders restaurant={restaurant} />} />
+            <Route path='/profile' element={<Profile restaurant={restaurant} />} />
             <Route path='/' element={<Orders restaurant={restaurant} />} />
             <Route path="*" element={<Navigate to="/" />} />
           </Routes>

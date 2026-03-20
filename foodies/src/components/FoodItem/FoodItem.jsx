@@ -11,7 +11,7 @@ const FoodItem = ({ name, description, id, imageUrl, price }) => {
         <div className="position-relative">
             <Link to={`/food/${id}`}>
             <img
-                src={imageUrl}
+                src={imageUrl || 'https://via.placeholder.com/400x400?text=Food+Item'}
                 className="card-img-top rounded-4 shadow-sm"
                 alt={name}
                 style={{ height: "200px", width: "100%", objectFit: "cover" }}

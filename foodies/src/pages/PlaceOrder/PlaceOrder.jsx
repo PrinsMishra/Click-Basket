@@ -42,8 +42,36 @@ const PlaceOrder = () => {
       setIsLoadingAddresses(true);
       const addresses = await fetchSavedAddresses(token);
       setSavedAddresses(addresses);
-      // Auto-select first address if any
-      if (addresses.length > 0 && !selectedAddress) {
+      
+      // Sync with global header location
+      const globalLocStr = localStorage.getItem("userLocation");
+      if (globalLocStr) {
+        const globalLoc = JSON.parse(globalLocStr);
+        
+        // Exact match by label or address
+        const matched = addresses.find(a => 
+          a.label === globalLoc.label || 
+          a.fullAddress === globalLoc.label ||
+          (a.latitude === globalLoc.lat && a.longitude === globalLoc.lng)
+        );
+
+        if (matched) {
+          setSelectedAddress(matched);
+        } else {
+          // If no match in saved, set a "Virtual" address based on header
+          // This will be shown as "Current Selection"
+          const virtualAddress = {
+            id: 'virtual',
+            label: 'Selected Location',
+            fullAddress: globalLoc.label,
+            latitude: globalLoc.lat,
+            longitude: globalLoc.lng,
+            isVirtual: true
+          };
+          // Pre-select the header location if no saved address is selected
+          setSelectedAddress(virtualAddress);
+        }
+      } else if (addresses.length > 0 && !selectedAddress) {
         setSelectedAddress(addresses[0]);
       }
     } catch (error) {
@@ -83,6 +111,13 @@ const PlaceOrder = () => {
     if (!selectedAddress) {
       toast.warning("Please select a delivery address.");
       return;
+    }
+
+    if (selectedAddress.isVirtual) {
+        // If it's a virtual address from header, we need them to save it properly first
+        // Open modal with pre-filled location
+        setIsModalOpen(true);
+        return;
     }
 
     if (cartItems.length === 0) {
@@ -163,6 +198,17 @@ const PlaceOrder = () => {
                   <div className="py-4 text-center">Loading your addresses...</div>
                 ) : (
                   <>
+                    {/* Virtual card for Header Location IF not saved */}
+                    {selectedAddress?.isVirtual && (
+                       <AddressCard
+                         key="virtual"
+                         address={selectedAddress}
+                         isSelected={true}
+                         onSelect={() => {}}
+                         onDelete={() => setSelectedAddress(null)}
+                       />
+                    )}
+
                     {savedAddresses.map((addr) => (
                       <AddressCard
                         key={addr.id}

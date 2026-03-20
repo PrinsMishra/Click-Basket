@@ -34,9 +34,9 @@ const FoodDetails = () => {
         <div className="row gx-4 gx-lg-5 align-items-center">
           <div className="col-md-6">
             <img
-              className="card-img-top mb-5 mb-md-0"
-              src={data.imageUrl}
-              alt="..."
+              className="card-img-top mb-5 mb-md-0 rounded shadow"
+              src={data.imageUrl || 'https://via.placeholder.com/600x600?text=Food+Item'}
+              alt={data.name}
             />
           </div>
           <div className="col-md-6">

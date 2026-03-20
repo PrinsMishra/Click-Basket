@@ -32,6 +32,12 @@ const Sidebar = ({ sidebarVisible }) => {
             >
                 <i className='bi bi-grid-3x3-gap fs-5'></i> Manage Menu
             </NavLink>
+            <NavLink 
+                className={({isActive}) => `list-group-item list-group-item-action ${isActive ? 'active' : ''} rounded-pill mb-2`} 
+                to="/profile"
+            >
+                <i className='bi bi-person-circle fs-5'></i> Profile
+            </NavLink>
             <div className="mt-auto px-4 py-4 text-white-50 small text-center">
                 &copy; 2026 Click Basket
             </div>

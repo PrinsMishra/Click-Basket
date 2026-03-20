@@ -17,4 +17,8 @@ public class RestaurantRequest {
     private String phoneNumber;
     private String description;
     private String imageUrl;
+    private String city;
+    private Double rating;
+    private String cuisine;
+    private String vegNonVeg;
 }

@@ -1,16 +1,33 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import { assets } from "../../assets/assets";
 import { Link, useNavigate } from "react-router-dom";
 import { StoreContext } from "../../context/StoreContext";
+import LocationModal from "../LocationModal/LocationModal";
+import "./Menubar.css";
 
-const Menubar = () => {
+const Menubar = ({ onLocationChange }) => {
   const [active, setActive] = useState("home");
-  const { quantities, token, setToken, setQuantities, setIsCartOpen } =
-    useContext(StoreContext);
-  const uniqueItemsInCart = Object.values(quantities).filter(
-    (qty) => qty > 0
-  ).length;
+  const [showLocationModal, setShowLocationModal] = useState(false);
+  const [locationLabel, setLocationLabel] = useState(null);
+
+  const { quantities, token, setToken, setQuantities, setIsCartOpen } = useContext(StoreContext);
+  const uniqueItemsInCart = Object.values(quantities).filter((qty) => qty > 0).length;
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const saved = localStorage.getItem("userLocation");
+    if (saved) {
+      const loc = JSON.parse(saved);
+      setLocationLabel(loc.label);
+      if (onLocationChange) onLocationChange(loc);
+    }
+  }, []);
+
+  const handleLocationSelect = (loc) => {
+    localStorage.setItem("userLocation", JSON.stringify(loc));
+    setLocationLabel(loc.label);
+    if (onLocationChange) onLocationChange(loc);
+  };
 
   const logout = () => {
     localStorage.removeItem("token");
@@ -19,121 +36,85 @@ const Menubar = () => {
     navigate("/");
   };
 
-  return (
-    <nav className="navbar navbar-expand-lg">
-      <div className="container px-3">
-        <Link to="/" className="navbar-brand d-flex align-items-center">
-          <img
-            src={assets.logo}
-            alt="Click Basket"
-            height={40}
-            className="me-2"
-          />
-          <span className="fw-800 fs-4 d-none d-sm-inline" style={{color: '#FC8019', letterSpacing: '-1px'}}>Click Basket</span>
-        </Link>
-        
-        <button
-          className="navbar-toggler border-0 shadow-none"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarSupportedContent"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
+  // Truncate label for display
+  const shortLabel = locationLabel
+    ? locationLabel.length > 28 ? locationLabel.substring(0, 28) + "..." : locationLabel
+    : "Select Location";
 
-        <div className="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul className="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-4 align-items-center">
-            <li className="nav-item">
-              <Link
-                className={`nav-link fw-bold ${active === "home" ? "active text-primary" : "text-dark"}`}
-                to="/"
-                onClick={() => setActive("home")}
-              >
-                <i className="bi bi-house-door me-1"></i> Home
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link
-                className={`nav-link fw-bold ${active === "explore" ? "active text-primary" : "text-dark"}`}
-                to="/explore"
-                onClick={() => setActive("explore")}
-              >
-                <i className="bi bi-compass me-1"></i> Search
-              </Link>
-            </li>
-            <li className="nav-item">
-                <a className="nav-link fw-bold text-dark" href="#" style={{cursor: 'pointer'}}>
-                    <i className="bi bi-percent me-1"></i> Offers <span className="badge bg-danger rounded-pill x-small">NEW</span>
-                </a>
-            </li>
-            <li className="nav-item">
-              <div 
-                className="nav-link fw-bold text-dark position-relative cursor-pointer" 
-                onClick={() => setIsCartOpen(true)}
-                style={{cursor: 'pointer'}}
-              >
-                <i className="bi bi-bag me-1 fs-5"></i> Cart
-                {uniqueItemsInCart > 0 && (
-                  <span className="position-absolute top-1 start-75 translate-middle badge rounded-pill bg-primary border border-white" style={{fontSize: '10px'}}>
-                    {uniqueItemsInCart}
-                  </span>
-                )}
+  return (
+    <>
+      <nav className="cb-navbar">
+        <div className="cb-navbar-inner">
+
+          {/* LEFT: Logo + Location */}
+          <div className="cb-navbar-left">
+            <Link to="/" className="cb-logo-link">
+              <img src={assets.logo} alt="Click Basket" height={42} />
+            </Link>
+
+            {/* Swiggy-style location selector */}
+            <button
+              className="cb-loc-btn"
+              onClick={() => setShowLocationModal(true)}
+              title={locationLabel || "Select Location"}
+            >
+              <span className="cb-loc-type">
+                {locationLabel ? "Other" : "Location"}
+              </span>
+              <span className="cb-loc-address">{shortLabel}</span>
+              <i className="bi bi-chevron-down cb-loc-chevron"></i>
+            </button>
+          </div>
+
+          {/* RIGHT: Nav links */}
+          <div className="cb-navbar-right">
+            <Link className={`cb-nav-link ${active === "explore" ? "active" : ""}`} to="/explore" onClick={() => setActive("explore")}>
+              <i className="bi bi-search me-1"></i> Search
+            </Link>
+
+            <a className="cb-nav-link" href="#">
+              <i className="bi bi-percent me-1"></i> Offers
+              <span className="cb-badge">NEW</span>
+            </a>
+
+            <div className="cb-nav-link cb-cart-btn" onClick={() => setIsCartOpen(true)}>
+              <i className="bi bi-bag me-1"></i> Cart
+              {uniqueItemsInCart > 0 && (
+                <span className="cb-cart-count">{uniqueItemsInCart}</span>
+              )}
+            </div>
+
+            {!token ? (
+              <div className="cb-auth-btns">
+                <button className="cb-btn-outline" onClick={() => navigate("/login")}>Login</button>
+                <button className="cb-btn-fill" onClick={() => navigate("/register")}>Sign Up</button>
               </div>
-            </li>
-            
-            <li className="nav-item ms-lg-2">
-                {!token ? (
-                <div className="d-flex gap-2">
-                    <button
-                        className="btn btn-outline-dark fw-bold px-4 rounded-3"
-                        onClick={() => navigate("/login")}
-                    >
-                        Login
-                    </button>
-                    <button
-                        className="btn swiggy-btn px-4"
-                        onClick={() => navigate("/register")}
-                    >
-                        Sign Up
-                    </button>
+            ) : (
+              <div className="dropdown">
+                <div className="cb-nav-link cb-account" data-bs-toggle="dropdown" style={{ cursor: 'pointer' }}>
+                  <i className="bi bi-person-circle me-1 fs-5"></i>
+                  <span className="d-none d-md-inline">Account</span>
+                  <i className="bi bi-chevron-down ms-1" style={{ fontSize: '10px' }}></i>
                 </div>
-                ) : (
-                <div className="dropdown">
-                    <div
-                        className="d-flex align-items-center gap-2 cursor-pointer dropdown-toggle no-caret"
-                        data-bs-toggle="dropdown"
-                        style={{cursor: 'pointer'}}
-                    >
-                        <div className="bg-light rounded-circle p-2 border">
-                            <i className="bi bi-person fs-5"></i>
-                        </div>
-                        <span className="fw-bold d-none d-md-inline">My Account</span>
-                    </div>
-                    <ul className="dropdown-menu dropdown-menu-end shadow border-0 p-2 mt-2">
-                        <li>
-                            <Link className="dropdown-item py-2 rounded d-flex align-items-center gap-3" to="/myorders">
-                                <i className="bi bi-bag-check text-muted"></i> Orders
-                            </Link>
-                        </li>
-                        <li>
-                            <Link className="dropdown-item py-2 rounded d-flex align-items-center gap-3" to="#">
-                                <i className="bi bi-person-gear text-muted"></i> Profile
-                            </Link>
-                        </li>
-                        <li><hr className="dropdown-divider opacity-10" /></li>
-                        <li>
-                            <button className="dropdown-item py-2 rounded d-flex align-items-center gap-3 text-danger" onClick={logout}>
-                                <i className="bi bi-box-arrow-right"></i> Logout
-                            </button>
-                        </li>
-                    </ul>
-                </div>
-                )}
-            </li>
-          </ul>
+                <ul className="dropdown-menu dropdown-menu-end shadow border-0 p-2 mt-2">
+                  <li><Link className="dropdown-item py-2 rounded d-flex align-items-center gap-3" to="/myorders"><i className="bi bi-bag-check text-muted"></i> Orders</Link></li>
+                  <li><Link className="dropdown-item py-2 rounded d-flex align-items-center gap-3" to="#"><i className="bi bi-person-gear text-muted"></i> Profile</Link></li>
+                  <li><hr className="dropdown-divider opacity-10" /></li>
+                  <li><button className="dropdown-item py-2 rounded d-flex align-items-center gap-3 text-danger" onClick={logout}><i className="bi bi-box-arrow-right"></i> Logout</button></li>
+                </ul>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+
+      {showLocationModal && (
+        <LocationModal
+          onClose={() => setShowLocationModal(false)}
+          onLocationSelect={handleLocationSelect}
+        />
+      )}
+    </>
   );
 };
 

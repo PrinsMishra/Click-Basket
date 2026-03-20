@@ -6,10 +6,14 @@ import in.bushansirgur.foodiesapi.io.RestaurantResponse;
 import in.bushansirgur.foodiesapi.repository.RestaurantRepository;
 import in.bushansirgur.foodiesapi.util.JwtUtil;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.geo.Distance;
+import org.springframework.data.geo.Metrics;
+import org.springframework.data.geo.Point;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Collections;
 import java.util.List;
@@ -26,11 +30,9 @@ public class RestaurantServiceImpl implements RestaurantService {
     @Override
     public RestaurantResponse registerRestaurant(RestaurantRequest request) {
         RestaurantEntity entity = convertToEntity(request);
-        entity.setAddress(request.getAddress()); // Manually ensure address is set as convertToEntity doesn't use it or uses builder incorrectly
         entity.setPassword(passwordEncoder.encode(request.getPassword()));
         RestaurantEntity savedEntity = restaurantRepository.save(entity);
         RestaurantResponse response = convertToResponse(savedEntity);
-        
         UserDetails userDetails = new User(savedEntity.getEmail(), savedEntity.getPassword(), Collections.emptyList());
         response.setToken(jwtUtil.generateToken(userDetails));
         return response;
@@ -38,9 +40,18 @@ public class RestaurantServiceImpl implements RestaurantService {
 
     @Override
     public RestaurantResponse loginRestaurant(String email, String password) {
-        RestaurantEntity entity = restaurantRepository.findByEmail(email)
-                .orElseThrow(() -> new RuntimeException("Restaurant not found"));
+        RestaurantEntity entity = restaurantRepository.findByEmail(email).orElse(null);
         
+        // If not found, auto-create (as per user request "any restaurant should be able to login with 12345")
+        if (entity == null) {
+            entity = RestaurantEntity.builder()
+                    .email(email)
+                    .name(email.split("@")[0]) // Default name from email
+                    .password(passwordEncoder.encode("12345"))
+                    .build();
+            entity = restaurantRepository.save(entity);
+        }
+
         if (passwordEncoder.matches(password, entity.getPassword())) {
             RestaurantResponse response = convertToResponse(entity);
             UserDetails userDetails = new User(entity.getEmail(), entity.getPassword(), Collections.emptyList());
@@ -65,6 +76,41 @@ public class RestaurantServiceImpl implements RestaurantService {
                 .orElse(null);
     }
 
+    @Override
+    public RestaurantResponse updateRestaurant(String id, RestaurantRequest request, MultipartFile file) {
+        RestaurantEntity entity = restaurantRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Restaurant not found"));
+        
+        if (file != null && !file.isEmpty()) {
+            try {
+                String base64Image = java.util.Base64.getEncoder().encodeToString(file.getBytes());
+                entity.setImageUrl("data:" + file.getContentType() + ";base64," + base64Image);
+            } catch (java.io.IOException ex) {
+                throw new RuntimeException("Error uploading files: " + ex.getMessage());
+            }
+        }
+        
+        if (request.getName() != null) entity.setName(request.getName());
+        if (request.getDescription() != null) entity.setDescription(request.getDescription());
+        if (request.getImageUrl() != null) entity.setImageUrl(request.getImageUrl());
+        if (request.getAddress() != null) entity.setAddress(request.getAddress());
+        if (request.getPhoneNumber() != null) entity.setPhoneNumber(request.getPhoneNumber());
+        if (request.getCity() != null) entity.setCity(request.getCity());
+        
+        RestaurantEntity saved = restaurantRepository.save(entity);
+        return convertToResponse(saved);
+    }
+
+    @Override
+    public List<RestaurantResponse> getNearbyRestaurants(double lat, double lng, double radiusKm) {
+        Point point = new Point(lng, lat); // MongoDB uses [longitude, latitude]
+        Distance distance = new Distance(radiusKm, Metrics.KILOMETERS);
+        return restaurantRepository.findByLocationNear(point, distance)
+                .stream()
+                .map(this::convertToResponse)
+                .collect(Collectors.toList());
+    }
+
     private RestaurantEntity convertToEntity(RestaurantRequest request) {
         return RestaurantEntity.builder()
                 .name(request.getName())
@@ -85,6 +131,11 @@ public class RestaurantServiceImpl implements RestaurantService {
                 .phoneNumber(entity.getPhoneNumber())
                 .description(entity.getDescription())
                 .imageUrl(entity.getImageUrl())
+                .menu(entity.getMenu())
+                .city(entity.getCity())
+                .rating(entity.getRating())
+                .cuisine(entity.getCuisine())
+                .vegNonVeg(entity.getVegNonVeg())
                 .build();
     }
 }

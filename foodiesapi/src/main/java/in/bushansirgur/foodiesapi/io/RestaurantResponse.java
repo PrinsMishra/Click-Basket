@@ -5,6 +5,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.List;
+
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
@@ -18,4 +20,9 @@ public class RestaurantResponse {
     private String description;
     private String imageUrl;
     private String token;
+    private List<String> menu;
+    private String city;
+    private Double rating;
+    private String cuisine;
+    private String vegNonVeg;
 }
