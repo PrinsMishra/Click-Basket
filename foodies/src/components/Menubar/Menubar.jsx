@@ -75,10 +75,10 @@ const Menubar = ({ onLocationChange }) => {
               <i className="bi bi-search me-1"></i> Search
             </Link>
 
-            <a className="cb-nav-link" href="#">
+            <div className="cb-nav-link" style={{cursor: 'pointer', position: 'relative'}} onClick={() => { import('react-toastify').then(m => m.toast.info('🎉 No offers available right now. Check back later!', { position: 'top-center', autoClose: 2000 })) }}>
               <i className="bi bi-percent me-1"></i> Offers
               <span className="cb-badge">NEW</span>
-            </a>
+            </div>
 
             <div className="cb-nav-link cb-cart-btn" onClick={() => setIsCartOpen(true)}>
               <i className="bi bi-bag me-1"></i> Cart

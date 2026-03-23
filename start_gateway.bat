@@ -1,3 +1,0 @@
-@echo off
-echo Starting API Gateway...
-start "API Gateway (8080)" cmd /c "cd api-gateway && title API Gateway && mvn spring-boot:run"
