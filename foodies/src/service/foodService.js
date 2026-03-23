@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = 'http://localhost:8080/api/foods';
+const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8080") + "/api/foods";
 
 // Dummy image used when no uploaded image is available for a menu item
 const DUMMY_IMAGE = "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80";

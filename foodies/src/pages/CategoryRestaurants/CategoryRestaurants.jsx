@@ -4,7 +4,8 @@ import axios from "axios";
 import { fetchNearbyRestaurants } from "../../service/nearbyRestaurantService";
 import "./CategoryRestaurants.css";
 
-const FOOD_API = "http://localhost:8080/api/foods";
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8080";
+const FOOD_API = `${API_BASE}/api/foods`;
 
 const CategoryRestaurants = () => {
   const { category } = useParams();
@@ -49,7 +50,7 @@ const CategoryRestaurants = () => {
         nearbyList = await fetchNearbyRestaurants(loc.lat, loc.lng, 15);
       } else {
         // No location set: fetch all restaurants from the API
-        const allRes = await axios.get("http://localhost:8080/api/restaurants");
+        const allRes = await axios.get(`${API_BASE}/api/restaurants`);
         nearbyList = allRes.data;
       }
 

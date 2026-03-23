@@ -5,7 +5,8 @@ import { StoreContext } from '../../context/StoreContext';
 import { fetchNearbyRestaurants } from '../../service/nearbyRestaurantService';
 import './ExploreFood.css';
 
-const FOOD_API = 'http://localhost:8080/api/foods';
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8080";
+const FOOD_API = `${API_BASE}/api/foods`;
 
 const ExploreFood = () => {
   const [searchText, setSearchText] = useState('');
@@ -32,7 +33,7 @@ const ExploreFood = () => {
         const loc = JSON.parse(savedLoc);
         restaurants = await fetchNearbyRestaurants(loc.lat, loc.lng, 15);
       } else {
-        const allRes = await axios.get("http://localhost:8080/api/restaurants");
+        const allRes = await axios.get(`${API_BASE}/api/restaurants`);
         restaurants = allRes.data || [];
       }
       setAllRestaurants(restaurants);

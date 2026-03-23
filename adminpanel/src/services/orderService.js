@@ -1,7 +1,7 @@
 import axios from "axios";
 import restaurantService from "./restaurantService";
 
-const API_URL = "http://localhost:8080/api/orders";
+const API_URL = (import.meta.env.VITE_API_URL || "http://localhost:8080") + "/api/orders";
 
 const getHeaders = () => {
     const restaurant = restaurantService.getCurrentRestaurant();

@@ -37,7 +37,8 @@ const Profile = ({ restaurant }) => {
                 formData.append('file', image);
             }
             
-            const response = await axios.post(`http://localhost:8080/api/restaurants/update/${restaurant.id}`, formData);
+            const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+            const response = await axios.post(`${API_URL}/api/restaurants/update/${restaurant.id}`, formData);
 
             if (response.data) {
                 toast.success('Profile updated successfully!');

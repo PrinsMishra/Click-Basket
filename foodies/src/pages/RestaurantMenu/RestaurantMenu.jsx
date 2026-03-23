@@ -17,7 +17,8 @@ const RestaurantMenu = () => {
             setLoading(true);
             try {
                 // Fetch restaurant details
-                const resResponse = await fetch(`http://localhost:8080/api/restaurants/${id}`);
+                const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8080";
+                const resResponse = await fetch(`${API_URL}/api/restaurants/${id}`);
                 const resData = await resResponse.json();
                 setRestaurant(resData);
 
