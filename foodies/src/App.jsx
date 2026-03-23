@@ -14,6 +14,7 @@ import CartDrawer from "./components/CartDrawer/CartDrawer";
 import MyOrders from "./pages/MyOrders/MyOrders";
 import { StoreContext } from "./context/StoreContext";
 import RestaurantMenu from "./pages/RestaurantMenu/RestaurantMenu";
+import CategoryRestaurants from "./pages/CategoryRestaurants/CategoryRestaurants";
 
 const App = () => {
   const { token } = useContext(StoreContext);
@@ -28,6 +29,7 @@ const App = () => {
         <Route path="/contact" element={<Contact />} />
         <Route path="/explore" element={<ExploreFood />} />
         <Route path="/restaurant/:id" element={<RestaurantMenu />} />
+        <Route path="/category/:category" element={<CategoryRestaurants />} />
         <Route path="/food/:id" element={<FoodDetails />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/order" element={token ? <PlaceOrder /> : <Login />} />

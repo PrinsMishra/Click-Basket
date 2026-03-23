@@ -5,8 +5,8 @@ const API_URL = "http://localhost:8080/api/cart";
 export const addToCart = async (foodId, token) => {
     try {
         await axios.post(
-            API_URL,
-            { foodId },
+            API_URL+"/add",
+            { foodId, quantity: 1 },
             { headers: { Authorization: `Bearer ${token}` } }
           );
     } catch (error) {
@@ -16,10 +16,12 @@ export const addToCart = async (foodId, token) => {
 
 export const removeQtyFromCart = async (foodId, token) => {
     try {
-        await axios.post(
+        await axios.delete(
             API_URL+"/remove",
-            { foodId },
-            { headers: { Authorization: `Bearer ${token}` } }
+            { 
+               headers: { Authorization: `Bearer ${token}` },
+               data: { foodId, quantity: 1 }
+            }
           );
     } catch (error) {
         console.error('Error while removing qty from cart', error);
@@ -40,7 +42,7 @@ export const getCartData = async (token) => {
 
 export const clearCartItems = async (token, setQuantities) => {
     try {
-        await axios.delete(API_URL, {
+        await axios.delete(API_URL+"/clear", {
             headers: { Authorization: `Bearer ${token}` },
         });
         setQuantities({});

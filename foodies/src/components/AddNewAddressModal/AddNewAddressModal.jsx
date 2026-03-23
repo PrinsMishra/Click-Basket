@@ -49,7 +49,7 @@ const LocationMarker = ({ position, setPosition, fetchAddress }) => {
   );
 };
 
-const AddNewAddressModal = ({ isOpen, onClose, onSave }) => {
+const AddNewAddressModal = ({ isOpen, onClose, onSave, initialLocation }) => {
   const [position, setPosition] = useState({ lat: 12.9716, lng: 77.5946 }); // Default Bangalore
   const [addressText, setAddressText] = useState("");
   const [showOtherInput, setShowOtherInput] = useState(false);
@@ -68,8 +68,12 @@ const AddNewAddressModal = ({ isOpen, onClose, onSave }) => {
     if (isOpen) {
       setShowOtherInput(false);
       setOtherLabel("");
+      if (initialLocation && initialLocation.latitude && initialLocation.longitude) {
+        setPosition({ lat: initialLocation.latitude, lng: initialLocation.longitude });
+        setAddressText(initialLocation.fullAddress || "");
+      }
     }
-  }, [isOpen]);
+  }, [isOpen, initialLocation]);
 
   // Fetch address based on coordinates using Nominatim API
   const fetchAddress = async (lat, lng) => {

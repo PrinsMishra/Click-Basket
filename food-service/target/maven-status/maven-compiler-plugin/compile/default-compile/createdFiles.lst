@@ -1,0 +1,11 @@
+in\prins\foodservice\io\FoodRequest.class
+in\prins\foodservice\repository\FoodRepository.class
+in\prins\foodservice\service\FoodService.class
+in\prins\foodservice\io\FoodResponse$FoodResponseBuilder.class
+in\prins\foodservice\controller\FoodController.class
+in\prins\foodservice\io\FoodResponse.class
+in\prins\foodservice\FoodServiceApplication.class
+in\prins\foodservice\io\FoodRequest$FoodRequestBuilder.class
+in\prins\foodservice\entity\FoodEntity$FoodEntityBuilder.class
+in\prins\foodservice\entity\FoodEntity.class
+in\prins\foodservice\service\FoodServiceImpl.class

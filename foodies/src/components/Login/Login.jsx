@@ -26,6 +26,7 @@ const Login = () => {
       if (response.status === 200) {
         setToken(response.data.token);
         localStorage.setItem("token", response.data.token);
+        localStorage.setItem("userName", response.data.name || data.email);
         await loadCartData(response.data.token);
         navigate("/");
       } else {

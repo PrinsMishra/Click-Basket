@@ -1,0 +1,226 @@
+.explore-search-page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Search Bar */
+.search-bar-wrapper {
+  margin-bottom: 28px;
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #f5f5f5;
+  border-radius: 14px;
+  padding: 12px 20px;
+  gap: 12px;
+  border: 2px solid transparent;
+  transition: all 0.25s;
+}
+.search-bar:focus-within {
+  background: #fff;
+  border-color: #ff5200;
+  box-shadow: 0 4px 16px rgba(255, 82, 0, 0.08);
+}
+.search-icon {
+  font-size: 18px;
+  color: #93959f;
+}
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: none;
+  font-size: 16px;
+  color: #1a1a1a;
+}
+.search-bar input::placeholder {
+  color: #b0b0b0;
+}
+.clear-search {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #93959f;
+  font-size: 14px;
+  padding: 4px 6px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+.clear-search:hover {
+  background: #e8e8e8;
+  color: #333;
+}
+
+/* Results Header */
+.search-results-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.search-results-header h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+.results-count {
+  color: #93959f;
+  font-size: 14px;
+}
+
+/* Restaurant Grid */
+.search-restaurant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.search-res-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.05);
+}
+.search-res-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+}
+
+.search-res-img {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+}
+.search-res-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.search-res-card:hover .search-res-img img {
+  transform: scale(1.06);
+}
+
+.search-res-info {
+  padding: 14px 16px 18px;
+}
+
+.search-res-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-res-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.search-rating {
+  background: #267e3e;
+  color: #fff;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 12px;
+}
+.search-rating i {
+  font-size: 10px;
+  margin-right: 2px;
+}
+
+.search-dot {
+  color: #ccc;
+}
+.search-time {
+  color: #686b78;
+}
+
+.search-res-cuisine {
+  color: #93959f;
+  font-size: 13px;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-res-area {
+  color: #93959f;
+  font-size: 12px;
+  margin: 0 0 6px;
+}
+
+/* Food pills */
+.search-food-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.search-food-pill {
+  background: #fff4ed;
+  color: #e86c25;
+  padding: 3px 10px;
+  border-radius: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid #ffddc9;
+}
+.search-food-pill.more {
+  background: #f5f5f5;
+  color: #666;
+  border-color: #e0e0e0;
+}
+
+/* Empty */
+.search-empty {
+  text-align: center;
+  padding: 60px 20px;
+}
+.search-empty-icon {
+  font-size: 48px;
+  color: #ccc;
+  margin-bottom: 16px;
+  display: block;
+}
+.search-empty h4 {
+  margin: 0 0 6px;
+  color: #333;
+  font-weight: 700;
+}
+.search-empty p {
+  color: #888;
+  font-size: 14px;
+}
+
+/* Shimmer */
+.search-shimmer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+.search-shimmer-card {
+  height: 280px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer-search 1.5s ease-in-out infinite;
+}
+@keyframes shimmer-search {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

@@ -130,7 +130,7 @@ const PlaceOrder = () => {
 
     const orderData = {
         addressId: selectedAddress.id,
-        userAddress: `${selectedAddress.addressType}: ${selectedAddress.houseNo}, ${selectedAddress.area}`,
+        userAddress: `${selectedAddress.label || 'Home'}: ${selectedAddress.flatNumber || ''}, ${selectedAddress.fullAddress || ''}`,
         phoneNumber: selectedAddress.phoneNumber || 'N/A',
         email: 'user@example.com', // In real app, get from user context
         amount: total,
@@ -296,6 +296,7 @@ const PlaceOrder = () => {
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onSave={handleSaveModalAddress}
+        initialLocation={selectedAddress?.isVirtual ? selectedAddress : null}
       />
     </div>
   );

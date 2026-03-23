@@ -54,7 +54,7 @@ const CartDrawer = () => {
                 width="150"
               />
               <p>Your cart is empty</p>
-              <button className="start-shopping-btn" onClick={() => setIsCartOpen(false)}>
+              <button className="start-shopping-btn" onClick={() => { setIsCartOpen(false); navigate("/"); }}>
                 SEE RESTAURANTS NEAR YOU
               </button>
             </div>

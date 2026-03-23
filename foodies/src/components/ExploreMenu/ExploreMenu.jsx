@@ -1,9 +1,12 @@
 import React, { useRef } from "react";
 import { categories } from "../../assets/assets";
+import { useNavigate } from "react-router-dom";
 import "./ExploreMenu.css";
 
 const ExploreMenu = ({ category, setCategory }) => {
   const menuRef = useRef(null);
+  const navigate = useNavigate();
+
   const scrollLeft = () => {
     if (menuRef.current) {
       menuRef.current.scrollBy({ left: -200, behavior: "smooth" });
@@ -14,6 +17,11 @@ const ExploreMenu = ({ category, setCategory }) => {
     if (menuRef.current) {
       menuRef.current.scrollBy({ left: 200, behavior: "smooth" });
     }
+  };
+
+  const handleCategoryClick = (itemCategory) => {
+    setCategory((prev) => (prev === itemCategory ? "All" : itemCategory));
+    navigate(`/category/${encodeURIComponent(itemCategory)}`);
   };
 
   return (
@@ -41,11 +49,7 @@ const ExploreMenu = ({ category, setCategory }) => {
             <div
               key={index}
               className="text-center explore-menu-list-item"
-              onClick={() =>
-                setCategory((prev) =>
-                  prev === item.category ? "All" : item.category
-                )
-              }
+              onClick={() => handleCategoryClick(item.category)}
             >
               <img
                 src={item.icon}

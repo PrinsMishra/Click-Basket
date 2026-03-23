@@ -31,10 +31,13 @@ const Menubar = ({ onLocationChange }) => {
 
   const logout = () => {
     localStorage.removeItem("token");
+    localStorage.removeItem("userName");
     setToken("");
     setQuantities({});
     navigate("/");
   };
+
+  const userName = localStorage.getItem("userName");
 
   // Truncate label for display
   const shortLabel = locationLabel
@@ -93,7 +96,7 @@ const Menubar = ({ onLocationChange }) => {
               <div className="dropdown">
                 <div className="cb-nav-link cb-account" data-bs-toggle="dropdown" style={{ cursor: 'pointer' }}>
                   <i className="bi bi-person-circle me-1 fs-5"></i>
-                  <span className="d-none d-md-inline">Account</span>
+                  <span className="d-none d-md-inline">{userName || 'Account'}</span>
                   <i className="bi bi-chevron-down ms-1" style={{ fontSize: '10px' }}></i>
                 </div>
                 <ul className="dropdown-menu dropdown-menu-end shadow border-0 p-2 mt-2">

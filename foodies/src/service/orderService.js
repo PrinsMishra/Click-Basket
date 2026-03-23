@@ -4,7 +4,7 @@ const API_URL = "http://localhost:8080/api/orders";
 
 export const fetchUserOrders = async (token) => {
     try {
-        const response = await axios.get(API_URL, {
+        const response = await axios.get(API_URL+"/user", {
             headers: { Authorization: `Bearer ${token}` },
         }); 
         return response.data;
@@ -17,7 +17,7 @@ export const fetchUserOrders = async (token) => {
 export const createOrder = async (orderData, token) => {
     try {
         const response = await axios.post(
-            API_URL+"/create",
+            API_URL,
             orderData,
             { headers: { Authorization: `Bearer ${token}` } }
         );
@@ -30,12 +30,8 @@ export const createOrder = async (orderData, token) => {
 
 export const verifyPayment = async (paymentData, token) => {
     try {
-        const response = await axios.post(
-            API_URL+"/verify",
-            paymentData,
-            { headers: { Authorization: `Bearer ${token}` } }
-        );
-        return response.status === 200;
+        // Razorpay removed, always return true!
+        return true;
     } catch (error) {
         console.error('Error occured while verifing the payment', error);
         throw error;

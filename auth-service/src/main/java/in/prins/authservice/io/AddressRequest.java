@@ -1,0 +1,21 @@
+package in.prins.authservice.io;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class AddressRequest {
+    private String fullAddress;
+    private String flatNumber;
+    private String landmark;
+    private String label;
+    private String name;
+    private String phoneNumber;
+    private Double latitude;
+    private Double longitude;
+}
