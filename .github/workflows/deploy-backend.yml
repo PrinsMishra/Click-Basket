@@ -1,0 +1,62 @@
+name: Deploy Backend to AWS EC2
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'eureka-server/**'
+      - 'api-gateway/**'
+      - 'auth-service/**'
+      - 'restaurant-service/**'
+      - 'order-service/**'
+      - 'food-service/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Package Backend Logic
+      run: tar -czf project.tar.gz eureka-server api-gateway auth-service restaurant-service order-service food-service
+
+    - name: Copy Code to AWS EC2
+      uses: appleboy/scp-action@master
+      with:
+        host: ${{ secrets.EC2_HOST }}
+        username: ${{ secrets.EC2_USERNAME }}
+        key: ${{ secrets.EC2_SSH_KEY }}
+        source: "project.tar.gz"
+        target: "/home/ubuntu"
+
+    - name: SSH into EC2, Compile & Restart Services
+      uses: appleboy/ssh-action@master
+      with:
+        host: ${{ secrets.EC2_HOST }}
+        username: ${{ secrets.EC2_USERNAME }}
+        key: ${{ secrets.EC2_SSH_KEY }}
+        script: |
+          echo "1. Unpacking fresh code..."
+          mkdir -p /home/ubuntu/Click-Basket
+          tar -xzf /home/ubuntu/project.tar.gz -C /home/ubuntu/Click-Basket
+          
+          echo "2. Killing old microservices..."
+          pkill -f java || true
+          
+          echo "3. Compiling new code with Maven..."
+          for dir in eureka-server api-gateway auth-service restaurant-service order-service food-service; do 
+            cd /home/ubuntu/Click-Basket/$dir 
+            mvn clean package -DskipTests
+          done
+          
+          echo "4. Starting New Services (Eureka First)..."
+          cd /home/ubuntu/Click-Basket/eureka-server && screen -dmS eureka java -jar target/*.jar
+          sleep 15
+          for s in api-gateway auth-service restaurant-service order-service food-service; do 
+            cd /home/ubuntu/Click-Basket/$s && screen -dmS $s java -jar target/*.jar
+          done
+          
+          echo "DONE! Backend CI/CD Push Complete!"
