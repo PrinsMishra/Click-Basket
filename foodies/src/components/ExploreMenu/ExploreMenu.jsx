@@ -59,8 +59,8 @@ const ExploreMenu = ({ category, setCategory }) => {
                     ? "rounded-circle active"
                     : "rounded-circle"
                 }
-                height={128}
-                width={128}
+                height={window.innerWidth < 480 ? 80 : 128}
+                width={window.innerWidth < 480 ? 80 : 128}
               />
               <p
                 className={

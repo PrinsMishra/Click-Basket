@@ -217,9 +217,9 @@
     }
     .cb-navbar-right {
         order: 2;
-        justify-content: space-around;
+        justify-content: space-between;
         width: 100%;
-        padding: 8px 0;
+        padding: 10px 4px; /* Reduced vertical for a tighter feel */
         border-top: 1px solid #f0f0f0;
     }
     .cb-logo-link img {

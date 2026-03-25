@@ -215,6 +215,39 @@
 }
 
 @media (max-width: 480px) {
-    .delivery-grid { grid-template-columns: 1fr; }
-    .chain-card { min-width: 220px; max-width: 220px; }
+    .nearby-container {
+        padding: 0 16px;
+        margin: 20px auto;
+    }
+    .section-header h2 {
+        font-size: 18px;
+        margin-bottom: 16px;
+    }
+    .chains-grid {
+        gap: 16px;
+    }
+    .chain-card {
+        min-width: 170px;
+        max-width: 170px;
+    }
+    .delivery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+    .promo-overlay {
+        font-size: 13px;
+        padding: 12px 8px 6px;
+    }
+    .res-name {
+        font-size: 15px;
+    }
+    .res-meta, .res-cuisine, .res-location {
+        font-size: 13px;
+    }
+    .rating-pill i {
+        font-size: 12px;
+    }
+    .section-divider {
+        margin: 32px 0;
+    }
 }
