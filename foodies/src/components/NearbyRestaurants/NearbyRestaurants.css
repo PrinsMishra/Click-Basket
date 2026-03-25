@@ -30,9 +30,15 @@
     gap: 32px;
     overflow-x: auto;
     padding-bottom: 20px;
-    scrollbar-width: none; /* Hide scrollbar Firefox */
+    scrollbar-width: none;
+    /* Hide scrollbar Firefox */
 }
-.chains-grid::-webkit-scrollbar { display: none; } /* Hide scrollbar Chrome/Safari */
+
+.chains-grid::-webkit-scrollbar {
+    display: none;
+}
+
+/* Hide scrollbar Chrome/Safari */
 
 .chain-card {
     min-width: 273px;
@@ -40,7 +46,10 @@
     cursor: pointer;
     transition: transform 0.1s;
 }
-.chain-card:hover { transform: scale(0.96); }
+
+.chain-card:hover {
+    transform: scale(0.96);
+}
 
 /* --- Online Delivery Section (Fixed Feed Grid) --- */
 .delivery-section {
@@ -57,7 +66,10 @@
     cursor: pointer;
     transition: transform 0.1s;
 }
-.delivery-card:hover { transform: scale(0.96); }
+
+.delivery-card:hover {
+    transform: scale(0.96);
+}
 
 /* --- Card Styles (Shared) --- */
 .img-wrapper {
@@ -68,6 +80,7 @@
     overflow: hidden;
     background: #f0f0f0;
 }
+
 .img-wrapper img {
     width: 100%;
     height: 100%;
@@ -115,13 +128,20 @@
     align-items: center;
     gap: 4px;
 }
-.rating-pill i { 
-    color: #1ba672; 
+
+.rating-pill i {
+    color: #1ba672;
     font-size: 14px;
 }
 
-.dot { font-size: 12px; color: #686b78; }
-.time { font-size: 16px; }
+.dot {
+    font-size: 12px;
+    color: #686b78;
+}
+
+.time {
+    font-size: 16px;
+}
 
 .res-cuisine {
     font-size: 16px;
@@ -145,7 +165,10 @@
     overflow-x: auto;
     scrollbar-width: none;
 }
-.filters-row::-webkit-scrollbar { display: none; }
+
+.filters-row::-webkit-scrollbar {
+    display: none;
+}
 
 .filter-pill {
     background: #fff;
@@ -160,9 +183,13 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
 }
-.filter-pill:hover { border-color: #FC8019; }
+
+.filter-pill:hover {
+    border-color: #FC8019;
+}
+
 .filter-pill.active {
     background: #FC8019;
     color: #fff;
@@ -175,11 +202,13 @@
     margin: 40px auto;
     padding: 0 20px;
 }
+
 .shimmer-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 32px;
 }
+
 .shimmer-card {
     height: 180px;
     border-radius: 16px;
@@ -187,9 +216,15 @@
     background-size: 200% 100%;
     animation: shimmer 1.5s infinite;
 }
+
 @keyframes shimmer {
-    from { background-position: 200% 0; }
-    to { background-position: -200% 0; }
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
 }
 
 /* --- Empty States --- */
@@ -197,57 +232,62 @@
     text-align: center;
     padding: 80px 20px;
 }
+
 .nearby-empty img {
     height: 260px;
     margin-bottom: 24px;
 }
-.nearby-empty h3 { font-size: 20px; font-weight: 700; color: #3d4152; }
-.nearby-empty p { color: #686b78; }
+
+.nearby-empty h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #3d4152;
+}
+
+.nearby-empty p {
+    color: #686b78;
+}
 
 @media (max-width: 1024px) {
-    .delivery-grid { grid-template-columns: repeat(3, 1fr); }
-    .shimmer-container { grid-template-columns: repeat(2, 1fr); }
+    .delivery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .shimmer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-@media (max-width: 768px) {
-    .delivery-grid { grid-template-columns: repeat(2, 1fr); }
-    .section-header h2 { font-size: 20px; }
-}
-
-@media (max-width: 480px) {
+@media (max-width: 640px) {
     .nearby-container {
         padding: 0 16px;
         margin: 20px auto;
     }
+
+    .delivery-grid {
+        grid-template-columns: 1fr; /* Stack vertically for mobile */
+        gap: 24px;
+    }
+
+    .img-wrapper {
+        aspect-ratio: 16 / 9;
+    }
+
+    .chain-card {
+        min-width: 250px;
+        max-width: 250px;
+    }
+
     .section-header h2 {
         font-size: 18px;
         margin-bottom: 16px;
     }
-    .chains-grid {
-        gap: 16px;
-    }
-    .chain-card {
-        min-width: 170px;
-        max-width: 170px;
-    }
-    .delivery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-    }
+    
     .promo-overlay {
-        font-size: 13px;
-        padding: 12px 8px 6px;
+        font-size: 16px;
     }
+
     .res-name {
-        font-size: 15px;
-    }
-    .res-meta, .res-cuisine, .res-location {
-        font-size: 13px;
-    }
-    .rating-pill i {
-        font-size: 12px;
-    }
-    .section-divider {
-        margin: 32px 0;
+        font-size: 18px;
     }
 }
