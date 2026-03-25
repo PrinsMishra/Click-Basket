@@ -11,12 +11,12 @@
 .cb-navbar-inner {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px;
-    height: 64px;
+    padding: 0 16px;
+    height: 80px; /* Increased for potential stacking */
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 8px;
 }
 
 /* ---- LEFT SIDE ---- */
@@ -184,13 +184,72 @@
     gap: 4px;
 }
 
-/* Mobile */
-@media (max-width: 640px) {
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .cb-navbar-inner {
+        padding: 0 12px;
+    }
     .cb-navbar-right {
-        gap: 16px;
+        gap: 12px;
+    }
+    .cb-loc-btn {
+        max-width: 160px;
+        padding: 4px 6px;
+        gap: 4px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cb-navbar {
+        height: auto;
+    }
+    .cb-navbar-inner {
+        height: auto;
+        flex-direction: column;
+        padding: 12px 16px;
+        gap: 12px;
+        align-items: stretch;
+    }
+    .cb-navbar-left {
+        justify-content: space-between;
+        width: 100%;
+        order: 1;
+    }
+    .cb-navbar-right {
+        order: 2;
+        justify-content: space-around;
+        width: 100%;
+        padding: 8px 0;
+        border-top: 1px solid #f0f0f0;
+    }
+    .cb-logo-link img {
+        height: 28px;
+    }
+    .cb-loc-btn {
+        border-left: none;
+        padding: 0;
+        max-width: 100%;
+        flex-grow: 1;
+        justify-content: flex-start;
+        margin-left: 8px;
+    }
+    .cb-loc-type {
+        display: inline; /* Bring back label but maybe style it small */
+        font-size: 11px;
     }
     .cb-loc-address {
-        max-width: 80px;
+        font-size: 12px;
+        max-width: 180px;
     }
-    .cb-auth-btns .cb-btn-outline { display: none; }
+    .cb-nav-link {
+        font-size: 14px;
+        flex-direction: column;
+        gap: 2px;
+    }
+    .cb-nav-link i {
+        font-size: 18px;
+    }
+    .cb-btn-fill {
+        width: auto;
+    }
 }

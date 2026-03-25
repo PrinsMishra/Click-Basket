@@ -61,27 +61,27 @@ const Menubar = ({ onLocationChange }) => {
               onClick={() => setShowLocationModal(true)}
               title={locationLabel || "Select Location"}
             >
-              <span className="cb-loc-type">
+              <span className="cb-loc-type d-none d-sm-inline">
                 {locationLabel ? "Other" : "Location"}
               </span>
               <span className="cb-loc-address">{shortLabel}</span>
-              <i className="bi bi-chevron-down cb-loc-chevron"></i>
+              <i className="bi bi-chevron-down cb-loc-chevron ps-1"></i>
             </button>
           </div>
 
           {/* RIGHT: Nav links */}
           <div className="cb-navbar-right">
             <Link className={`cb-nav-link ${active === "explore" ? "active" : ""}`} to="/explore" onClick={() => setActive("explore")}>
-              <i className="bi bi-search me-1"></i> <span className="d-none d-md-inline">Search</span>
+              <i className="bi bi-search"></i> <span className="d-none d-md-inline-block d-xs-inline">Search</span>
             </Link>
 
             <div className="cb-nav-link" style={{cursor: 'pointer', position: 'relative'}} onClick={() => { import('react-toastify').then(m => m.toast.info('🎉 No offers available right now. Check back later!', { position: 'top-center', autoClose: 2000 })) }}>
-              <i className="bi bi-percent me-1"></i> <span className="d-none d-md-inline">Offers</span>
-              <span className="cb-badge">NEW</span>
+              <i className="bi bi-percent"></i> <span className="d-none d-md-inline-block d-xs-inline">Offers</span>
+              <span className="cb-badge d-none d-md-inline-block">NEW</span>
             </div>
 
             <div className="cb-nav-link cb-cart-btn" onClick={() => setIsCartOpen(true)}>
-              <i className="bi bi-bag me-1"></i> <span className="d-none d-md-inline">Cart</span>
+              <i className="bi bi-bag"></i> <span className="d-none d-md-inline-block d-xs-inline">Cart</span>
               {uniqueItemsInCart > 0 && (
                 <span className="cb-cart-count">{uniqueItemsInCart}</span>
               )}
@@ -90,7 +90,7 @@ const Menubar = ({ onLocationChange }) => {
             {!token ? (
               <div className="cb-auth-btns">
                 <button className="cb-btn-outline d-none d-md-inline" onClick={() => navigate("/login")}>Login</button>
-                <button className="cb-btn-fill px-3 py-1 text-nowrap" style={{fontSize: '12px'}} onClick={() => navigate("/register")}>Sign Up</button>
+                <button className="cb-btn-fill px-3 py-1 text-nowrap" style={{fontSize: '13px'}} onClick={() => navigate("/register")}>Sign Up</button>
               </div>
             ) : (
               <div className="dropdown">

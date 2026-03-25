@@ -46,3 +46,12 @@
 .explore-menu-list-item .text-active {
     color: tomato;
 }
+
+@media (max-width: 480px) {
+    .explore-menu h1 {
+        font-size: 20px;
+    }
+    .scroll-icon {
+        font-size: 20px;
+    }
+}
