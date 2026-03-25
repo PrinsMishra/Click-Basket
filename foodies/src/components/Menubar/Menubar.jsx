@@ -72,16 +72,16 @@ const Menubar = ({ onLocationChange }) => {
           {/* RIGHT: Nav links */}
           <div className="cb-navbar-right">
             <Link className={`cb-nav-link ${active === "explore" ? "active" : ""}`} to="/explore" onClick={() => setActive("explore")}>
-              <i className="bi bi-search me-1"></i> Search
+              <i className="bi bi-search me-1"></i> <span className="d-none d-md-inline">Search</span>
             </Link>
 
             <div className="cb-nav-link" style={{cursor: 'pointer', position: 'relative'}} onClick={() => { import('react-toastify').then(m => m.toast.info('🎉 No offers available right now. Check back later!', { position: 'top-center', autoClose: 2000 })) }}>
-              <i className="bi bi-percent me-1"></i> Offers
+              <i className="bi bi-percent me-1"></i> <span className="d-none d-md-inline">Offers</span>
               <span className="cb-badge">NEW</span>
             </div>
 
             <div className="cb-nav-link cb-cart-btn" onClick={() => setIsCartOpen(true)}>
-              <i className="bi bi-bag me-1"></i> Cart
+              <i className="bi bi-bag me-1"></i> <span className="d-none d-md-inline">Cart</span>
               {uniqueItemsInCart > 0 && (
                 <span className="cb-cart-count">{uniqueItemsInCart}</span>
               )}
@@ -89,8 +89,8 @@ const Menubar = ({ onLocationChange }) => {
 
             {!token ? (
               <div className="cb-auth-btns">
-                <button className="cb-btn-outline" onClick={() => navigate("/login")}>Login</button>
-                <button className="cb-btn-fill" onClick={() => navigate("/register")}>Sign Up</button>
+                <button className="cb-btn-outline d-none d-md-inline" onClick={() => navigate("/login")}>Login</button>
+                <button className="cb-btn-fill px-3 py-1 text-nowrap" style={{fontSize: '12px'}} onClick={() => navigate("/register")}>Sign Up</button>
               </div>
             ) : (
               <div className="dropdown">
