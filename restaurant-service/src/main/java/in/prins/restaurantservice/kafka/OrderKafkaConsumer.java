@@ -15,7 +15,9 @@ public class OrderKafkaConsumer {
     public void consumeOrderEvent(OrderEvent event) {
         log.info("=== NEW ORDER RECEIVED via Kafka ===");
         log.info("Order ID    : {}", event.getOrderId());
-        log.info("Restaurant  : {}", event.getRestaurantId());
+        log.info("RestaurantID: {}", event.getRestaurantId());
+        log.info("Rest. Name  : {}", event.getRestaurantName());
+        log.info("Order Date  : {}", event.getOrderDate());
         log.info("Customer    : {}", event.getEmail());
         log.info("Amount      : ₹{}", event.getAmount());
         log.info("Address     : {}", event.getUserAddress());
