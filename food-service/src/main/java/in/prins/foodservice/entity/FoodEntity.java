@@ -21,4 +21,5 @@ public class FoodEntity {
     private String category;
     private String imageUrl;
     private String restaurantId;
+    private String restaurantName;
 }

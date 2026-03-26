@@ -25,6 +25,7 @@ public class FoodServiceImpl implements FoodService {
                 .category(request.getCategory())
                 .imageUrl(request.getImageUrl())
                 .restaurantId(request.getRestaurantId())
+                .restaurantName(request.getRestaurantName())
                 .build();
         entity = foodRepository.save(entity);
         return convertToResponse(entity);
@@ -65,6 +66,7 @@ public class FoodServiceImpl implements FoodService {
                 .category(entity.getCategory())
                 .imageUrl(entity.getImageUrl())
                 .restaurantId(entity.getRestaurantId())
+                .restaurantName(entity.getRestaurantName())
                 .build();
     }
 }

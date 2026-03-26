@@ -27,4 +27,6 @@ public class OrderEntity {
     private String paymentStatus;
     private String orderStatus;
     private String restaurantId;
+    private String restaurantName;
+    private java.time.LocalDateTime orderDate;
 }

@@ -8,6 +8,7 @@ import java.util.List;
 
 @Repository
 public interface OrderRepository extends MongoRepository<OrderEntity, String> {
-    List<OrderEntity> findByUserId(String userId);
-    List<OrderEntity> findByRestaurantId(String restaurantId);
+    List<OrderEntity> findByUserIdOrderByOrderDateDesc(String userId);
+    List<OrderEntity> findByRestaurantIdOrderByOrderDateDesc(String restaurantId);
+    List<OrderEntity> findAllByOrderByOrderDateDesc();
 }

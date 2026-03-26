@@ -39,15 +39,28 @@ const MyOrders = () => {
                       />
                     </td>
                     <td>
-                      {order.orderedItems.map((item, index) => {
-                        if (index === order.orderedItems.length - 1) {
-                          return item.name + " x " + item.quantity;
-                        } else {
-                          return item.name + " x " + item.quantity + ", ";
-                        }
-                      })}
+                      <div className="fw-bold">{order.restaurantName || "Restaurant"}</div>
+                      <div className="small text-muted">
+                        {order.orderedItems.map((item, index) => {
+                          if (index === order.orderedItems.length - 1) {
+                            return item.name + " x " + item.quantity;
+                          } else {
+                            return item.name + " x " + item.quantity + ", ";
+                          }
+                        })}
+                      </div>
+                      <div className="very-small text-muted mt-2">
+                        <i className="bi bi-calendar3 me-1 text-primary"></i>
+                        {order.orderDate ? new Date(order.orderDate).toLocaleString('en-IN', {
+                          day: 'numeric',
+                          month: 'short',
+                          year: 'numeric',
+                          hour: '2-digit',
+                          minute: '2-digit'
+                        }) : "Date not provided"}
+                      </div>
                     </td>
-                    <td>&#x20B9;{order.amount.toFixed(2)}</td>
+                    <td className="fw-bold text-dark">&#x20B9;{order.amount.toFixed(2)}</td>
                     <td>Items: {order.orderedItems.length}</td>
                     <td className="fw-bold text-capitalize">
                       &#x25cf;{order.orderStatus}

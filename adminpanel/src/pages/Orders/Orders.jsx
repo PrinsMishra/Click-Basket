@@ -140,6 +140,8 @@ const Orders = ({ restaurant }) => {
                                                     </div>
                                                     <div>
                                                         <div className="fw-bold mb-0" style={{fontSize: '14px', maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis'}}>{order.email}</div>
+                                                        <div className="small text-muted mb-1"><i className="bi bi-person-badge me-1"></i> User ID: {order.userId}</div>
+                                                        <div className="small text-muted mb-1"><i className="bi bi-calendar3 me-1"></i> {new Date(order.orderDate).toLocaleString()}</div>
                                                         <div className="small text-muted"><i className="bi bi-geo-alt me-1"></i> {order.userAddress}</div>
                                                         <div className="small text-muted mt-1 fw-bold"><i className="bi bi-telephone text-primary me-1"></i> {order.phoneNumber}</div>
                                                     </div>

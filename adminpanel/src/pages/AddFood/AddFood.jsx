@@ -26,7 +26,11 @@ const AddFood = ({ restaurant }) => {
         }
         try {
             setLoading(true);
-            const foodData = { ...data, restaurantId: restaurant.id };
+            const foodData = { 
+                ...data, 
+                restaurantId: restaurant.id,
+                restaurantName: restaurant.name 
+            };
             await addFood(foodData, image);
             toast.success('🎉 Food item listed successfully!');
             setData({name: '', description: '', category: 'Biryani', price: ''});

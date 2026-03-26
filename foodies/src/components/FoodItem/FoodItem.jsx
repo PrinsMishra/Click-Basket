@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 import { Link } from "react-router-dom";
 import { StoreContext } from "../../context/StoreContext";
 
-const FoodItem = ({ name, description, id, imageUrl, price }) => {
+const FoodItem = ({ name, description, id, imageUrl, price, restaurantName }) => {
   const { increaseQty, decreaseQty, quantities } = useContext(StoreContext);
 
   return (
@@ -25,14 +25,14 @@ const FoodItem = ({ name, description, id, imageUrl, price }) => {
                              <i className="bi bi-dash fw-bold fs-5"></i>
                         </button>
                         <span className="fw-bold text-success">{quantities[id]}</span>
-                        <button className="btn btn-link text-success p-1 border-0" onClick={() => increaseQty(id)}>
+                        <button className="btn btn-link text-success p-1 border-0" onClick={() => increaseQty(id, restaurantName)}>
                              <i className="bi bi-plus fw-bold fs-5"></i>
                         </button>
                     </div>
                 ) : (
                     <button 
                         className="btn btn-white bg-white text-success fw-bold px-4 py-2 shadow-sm border rounded-3"
-                        onClick={() => increaseQty(id)}
+                        onClick={() => increaseQty(id, restaurantName)}
                         style={{minWidth: '100px'}}
                     >
                         ADD

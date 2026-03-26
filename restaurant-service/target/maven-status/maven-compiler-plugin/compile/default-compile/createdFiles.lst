@@ -4,9 +4,14 @@ in\prins\restaurantservice\config\SecurityConfig.class
 in\prins\restaurantservice\util\JwtUtil.class
 in\prins\restaurantservice\controller\RestaurantController.class
 in\prins\restaurantservice\entity\RestaurantEntity$RestaurantEntityBuilder.class
+in\prins\restaurantservice\kafka\OrderItem$OrderItemBuilder.class
+in\prins\restaurantservice\kafka\OrderItem.class
 in\prins\restaurantservice\entity\RestaurantEntity.class
+in\prins\restaurantservice\kafka\OrderEvent$OrderEventBuilder.class
 in\prins\restaurantservice\service\RestaurantServiceImpl.class
 in\prins\restaurantservice\io\RestaurantRequest$RestaurantRequestBuilder.class
+in\prins\restaurantservice\kafka\OrderKafkaConsumer.class
+in\prins\restaurantservice\kafka\OrderEvent.class
 in\prins\restaurantservice\service\RestaurantService.class
 in\prins\restaurantservice\io\RestaurantResponse$RestaurantResponseBuilder.class
 in\prins\restaurantservice\RestaurantServiceApplication.class

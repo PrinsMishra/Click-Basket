@@ -127,6 +127,7 @@ const PlaceOrder = () => {
 
     // Assuming one restaurant per order (picking from first item)
     const restaurantId = cartItems[0].restaurantId;
+    const restaurantName = cartItems[0].restaurantName;
 
     const orderData = {
         addressId: selectedAddress.id,
@@ -137,6 +138,7 @@ const PlaceOrder = () => {
         paymentStatus: 'Pending',
         orderStatus: 'Food Preparing',
         restaurantId: restaurantId,
+        restaurantName: restaurantName,
         orderedItems: cartItems.map(item => ({
             foodId: item.id,
             name: item.name,

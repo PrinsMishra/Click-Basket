@@ -22,4 +22,6 @@ public class OrderResponse {
     private String phoneNumber;
     private List<OrderItem> orderedItems;
     private String restaurantId;
+    private String restaurantName;
+    private java.time.LocalDateTime orderDate;
 }

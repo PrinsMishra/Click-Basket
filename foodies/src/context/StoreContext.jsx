@@ -15,7 +15,12 @@ export const StoreContextProvider = (props) => {
   const [token, setToken] = useState("");
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  const increaseQty = async (foodId) => {
+  const increaseQty = async (foodId, restaurantName = null) => {
+    if (restaurantName) {
+      setFoodList((prev) => 
+        prev.map(item => item.id === foodId ? { ...item, restaurantName } : item)
+      );
+    }
     setQuantities((prev) => ({ ...prev, [foodId]: (prev[foodId] || 0) + 1 }));
     await addToCart(foodId, token);
   };

@@ -22,9 +22,13 @@ const RestaurantMenu = () => {
                 const resData = await resResponse.json();
                 setRestaurant(resData);
 
-                // Fetch foods for this restaurant
+                // Fetch foods for this restaurant and patch with name for consistency
                 const foodData = await fetchFoodsByRestaurant(id);
-                setFoods(foodData);
+                const patchedFoods = foodData.map(f => ({
+                  ...f,
+                  restaurantName: resData.name 
+                }));
+                setFoods(patchedFoods);
             } catch (error) {
                 console.error("Error loading restaurant menu:", error);
             } finally {
@@ -88,6 +92,7 @@ const RestaurantMenu = () => {
                                 description={food.description}
                                 price={food.price}
                                 imageUrl={food.imageUrl}
+                                restaurantName={restaurant.name}
                             />
                         ))
                     ) : (

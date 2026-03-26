@@ -20,4 +20,6 @@ public class OrderRequest {
     private String phoneNumber;
     private String orderStatus;
     private String restaurantId;
+    private String restaurantName;
+    private java.time.LocalDateTime orderDate;
 }

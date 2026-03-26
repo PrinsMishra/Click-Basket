@@ -1,3 +1,37 @@
 .table td {
     vertical-align: middle;
+    padding: 1.5rem 0.75rem;
+}
+
+.fw-bold {
+    font-weight: 700 !important;
+}
+
+.very-small {
+    font-size: 0.75rem;
+}
+
+.card {
+    border: 1px solid #eee;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border-radius: 12px;
+}
+
+.table tr:hover {
+    background-color: #fcfcfc;
+}
+
+.text-secondary {
+    color: #6c757d !important;
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    border: none;
+    border-radius: 8px;
+    padding: 0.4rem 0.8rem;
+}
+
+.btn-warning:hover {
+    background-color: #e0ac08;
 }
