@@ -44,7 +44,7 @@ jobs:
           tar -xzf /home/ubuntu/project.tar.gz -C /home/ubuntu/Click-Basket
           
           echo "2. Killing old microservices..."
-          pkill -f java || true
+          pkill java || true
           
           echo "3. Compiling new code with Maven..."
           for dir in eureka-server api-gateway auth-service restaurant-service order-service food-service; do 
