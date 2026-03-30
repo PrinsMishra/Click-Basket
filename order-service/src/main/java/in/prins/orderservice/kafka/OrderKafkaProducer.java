@@ -15,7 +15,7 @@ public class OrderKafkaProducer {
     public void publishOrderEvent(OrderEvent event) {
         log.info("Publishing order event to Kafka: orderId={}, userId={}",
                 event.getOrderId(), event.getUserId());
-        kafkaTemplate.send(KafkaTopicConfig.ORDER_TOPIC, event.getOrderId(), event);
-        log.info("Order event published successfully to topic: {}", KafkaTopicConfig.ORDER_TOPIC);
+        kafkaTemplate.send("click_basket_orders", event.getOrderId(), event);
+        log.info("Order event published successfully to topic: click_basket_orders");
     }
 }

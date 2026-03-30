@@ -1,6 +1,7 @@
 in\prins\orderservice\kafka\OrderEvent.class
 in\prins\orderservice\io\OrderItem.class
 in\prins\orderservice\io\OrderRequest.class
+in\prins\orderservice\kafka\OrderItem$OrderItemBuilder.class
 in\prins\orderservice\entity\CartEntity$CartEntityBuilder.class
 in\prins\orderservice\entity\OrderEntity$OrderEntityBuilder.class
 in\prins\orderservice\io\OrderResponse$OrderResponseBuilder.class
@@ -22,6 +23,7 @@ in\prins\orderservice\io\CartRequest.class
 in\prins\orderservice\io\OrderItem$OrderItemBuilder.class
 in\prins\orderservice\entity\OrderEntity.class
 in\prins\orderservice\controller\OrderController.class
+in\prins\orderservice\kafka\OrderItem.class
 in\prins\orderservice\service\OrderServiceImpl.class
 in\prins\orderservice\kafka\OrderKafkaProducer.class
 in\prins\orderservice\service\OrderService.class

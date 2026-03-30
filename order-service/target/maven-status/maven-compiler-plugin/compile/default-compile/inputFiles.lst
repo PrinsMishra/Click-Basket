@@ -10,6 +10,7 @@ C:\Users\prins\OneDrive\Desktop\Click Basket\Project\order-service\src\main\java
 C:\Users\prins\OneDrive\Desktop\Click Basket\Project\order-service\src\main\java\in\prins\orderservice\io\OrderResponse.java
 C:\Users\prins\OneDrive\Desktop\Click Basket\Project\order-service\src\main\java\in\prins\orderservice\kafka\KafkaTopicConfig.java
 C:\Users\prins\OneDrive\Desktop\Click Basket\Project\order-service\src\main\java\in\prins\orderservice\kafka\OrderEvent.java
+C:\Users\prins\OneDrive\Desktop\Click Basket\Project\order-service\src\main\java\in\prins\orderservice\kafka\OrderItem.java
 C:\Users\prins\OneDrive\Desktop\Click Basket\Project\order-service\src\main\java\in\prins\orderservice\kafka\OrderKafkaProducer.java
 C:\Users\prins\OneDrive\Desktop\Click Basket\Project\order-service\src\main\java\in\prins\orderservice\OrderServiceApplication.java
 C:\Users\prins\OneDrive\Desktop\Click Basket\Project\order-service\src\main\java\in\prins\orderservice\repository\CartRepository.java

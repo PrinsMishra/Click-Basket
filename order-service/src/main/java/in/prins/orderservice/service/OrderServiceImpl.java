@@ -41,21 +41,21 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public List<OrderResponse> getUserOrders(String userId) {
-        return orderRepository.findByUserId(userId).stream()
+        return orderRepository.findByUserIdOrderByOrderDateDesc(userId).stream()
                 .map(this::convertToResponse)
                 .collect(Collectors.toList());
     }
 
     @Override
     public List<OrderResponse> getAllOrders() {
-        return orderRepository.findAll().stream()
+        return orderRepository.findAllByOrderByOrderDateDesc().stream()
                 .map(this::convertToResponse)
                 .collect(Collectors.toList());
     }
 
     @Override
     public List<OrderResponse> getOrdersByRestaurant(String restaurantId) {
-        return orderRepository.findByRestaurantId(restaurantId).stream()
+        return orderRepository.findByRestaurantIdOrderByOrderDateDesc(restaurantId).stream()
                 .map(this::convertToResponse)
                 .collect(Collectors.toList());
     }
